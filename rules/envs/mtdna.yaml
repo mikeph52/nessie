@@ -3,11 +3,6 @@ channels:
   - bioconda
   - defaults
 dependencies:
-  - singularity # Look bellow for more info
-  - mitohifi
-  - blast
-  - samtools # i think
-  - python=3.10 # double check
   - minimap2 # optional
   - seqkit
   - flye
