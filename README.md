@@ -20,12 +20,10 @@ The pipeline is based on the one used in _De Novo Genome Assembly for an Endange
 ├── dcs_reference.fasta
 ├── docs
 │   ├── benchmarks.md
+│   ├── CITATION.cff
 │   ├── guide.md
-│   ├── snakemake_workflow_2.png
-│   ├── snakemake_workflow_3.png
-│   ├── snakemake_workflow.png
-│   ├── workflow_label.png
-│   └── workflow_nolabel.png
+│   ├── nessie_flowchart_no_label.png
+│   └── nessie_flowchart.png
 ├── kraken2_db.sh
 ├── LICENSE
 ├── README.md
@@ -37,11 +35,13 @@ The pipeline is based on the one used in _De Novo Genome Assembly for an Endange
 │   ├── envs
 │   │   ├── assembly.yaml
 │   │   ├── decontamination.yaml
+│   │   ├── mtdna.yaml
 │   │   ├── plots.yaml
 │   │   ├── polish.yaml
 │   │   ├── qc.yaml
 │   │   ├── rm_haplotigs.yaml
 │   │   └── trim_adapters.yaml
+│   ├── mtdna.smk
 │   ├── plots.smk
 │   ├── polish.smk
 │   ├── qc.smk
