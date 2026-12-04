@@ -98,6 +98,7 @@ Configure workflow settings in `config.yaml`:
 | busco.mode | BUSCO mode |
 | medaka.model | Basecaller model |
 | kraken2.db | Kraken 2 DB destination |
+| mitohifi | Parameters for MitoHiFi container |
 
 ### 5. Run workflow
 
@@ -114,6 +115,14 @@ _For more information, visit [Setup & usage guide](docs/guide.md)_
 
 ## Changelog
 _Changelog starts from the first public version (v.0.18.1, 1/6/2026)_
+### Version 0.25.1 (5/12/2026)
+- Add mtDNA assembly workflow.
+- Fix bug in trim_adapters.smk.
+- Fix issue (https://github.com/mikeph52/nessie/issues/26).
+- Fix issue (https://github.com/mikeph52/nessie/issues/27).
+- Fix issue (https://github.com/mikeph52/nessie/issues/28).
+- Fix issue (https://github.com/mikeph52/nessie/issues/30).
+
 ### Version 0.24.1 (27/9/2026)
 - Add SHA-256 checksum integrity check (https://github.com/mikeph52/nessie/issues/20).
 - Add polish flag in config.yaml.
@@ -121,16 +130,16 @@ _Changelog starts from the first public version (v.0.18.1, 1/6/2026)_
 - Minor bugs fixed.
 
 ### Version 0.23.1 (5/9/2026)
-- Fix issue (https://github.com/mikeph52/nessie/issues/17)
-- Fix issue (https://github.com/mikeph52/nessie/issues/18)
+- Fix issue (https://github.com/mikeph52/nessie/issues/17).
+- Fix issue (https://github.com/mikeph52/nessie/issues/18).
 
 ### Version 0.22.2 (31/7/2026)
-- Fix issue (https://github.com/mikeph52/nessie/issues/15)
+- Fix issue (https://github.com/mikeph52/nessie/issues/15).
   
 ### Version 0.22.1 (31/7/2026)
-- Fix issue (https://github.com/mikeph52/nessie/issues/11)
-- Fix issue (https://github.com/mikeph52/nessie/issues/12)
-- Fix issue (https://github.com/mikeph52/nessie/issues/10)
+- Fix issue (https://github.com/mikeph52/nessie/issues/11).
+- Fix issue (https://github.com/mikeph52/nessie/issues/12).
+- Fix issue (https://github.com/mikeph52/nessie/issues/10).
 - Add cleanup script.
 - Add filtering DCS fasta.
 - Add final assembly plots.
@@ -150,7 +159,7 @@ _Changelog starts from the first public version (v.0.18.1, 1/6/2026)_
 - Minor bugs fixed.
 
 ### Version 0.19.1 (7/6/2026)
-- Fix issue (https://github.com/mikeph52/nessie/issues/8)
+- Fix issue (https://github.com/mikeph52/nessie/issues/8).
 
 ### Version 0.18.1 (1/6/2026)
 - Old rm_haplotigs.smk removed.
@@ -165,6 +174,7 @@ The workflow has been tested and used on these assemblies so far:
 - **_Alexandromys oeconomus_**
 - **_Stenella coeruleoalba_**
 - **_Ziphius cavirostris_**
+- **_Hippospongia sp._**
 
 For the results of each run, visit [_Benchmarks & Results_](docs/benchmarks.md).
 
