@@ -45,6 +45,7 @@ include: "rules/rm_haplotigs.smk"
 include: "rules/decontamination.smk"
 include: "rules/qc.smk"
 include: "rules/plots.smk"
+include: "rules/mtdna.smk"
 
 BANNER = r"""
         .-') _   ('-.    .-')     .-')               ('-.   
@@ -93,3 +94,4 @@ rule all:
         expand("results/qc/busco/{sample}/short_summary.specific.{lineage}.{sample}.txt", sample=SAMPLES, lineage=config["busco"]["lineage"]),
         "results/qc/multiqc/multiqc_report.html",
         "results/qc/assembly_stats.png",
+        expand("results/mtdna/{sample}_mtdna.fasta", sample=SAMPLES),

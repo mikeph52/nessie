@@ -21,6 +21,7 @@ threads:
   busco: 16
   multiqc: 8
   nanostat: 8
+  mitohifi: 16 # maybe, or enter singularity cores
 
 flye:
   read_type: "--nano-hq"    # --nano-raw # --nano-hq # --pacbio-raw # --pacbio-hifi
@@ -51,3 +52,12 @@ busco:
   mode: "genome"
   download_path: "busco_downloads" # for offline mode
   extra_args: ""
+
+mitohifi:
+  container: "containers/mitohifi.sif"
+  species: "Stenella coeruleoalba" # closest relative with a published mitogenome, ex. Stripped dolphin
+  email: "email@example.com" # required by NCBI Entrez
+  min_length: 14000
+  genetic_code: 2 # 2 vertebrate mitochondrial
+  genome_size: "17k"
+  min_aln_frac: 0.8
