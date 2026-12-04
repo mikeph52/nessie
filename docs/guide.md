@@ -27,6 +27,7 @@ Some recomended options on threads:
 | quast | 8 |
 | busco | 16 |
 | multiqc | 8 |
+| mitohifi | 16 |
 
 ### Depedencies
 - **Flye**
@@ -40,6 +41,7 @@ Some recomended options on threads:
 - **Kraken 2**
 - **Seqkit**
 - **Samtools**
+- **mitoHiFi**
 - **NCBI Datasets** (_Optional_)
 
 
@@ -142,6 +144,33 @@ genome_size: "500m"
 
 - **Polishing**
 
+Enable polishing if using Flye for the assembly. It is not necessary for PacBio data.
+
+```yaml
+polish: true #if HiFi ,set to false
+```
+
+- **mtDNA assmebly**
+
+```mermaid
+flowchart TD
+    A["Filtered reads<br/>{sample}_filtered.fastq.gz"] --> B["Pull MitoHiFi container<br/>skipped if .sif exists"]
+    B --> C["Fetch reference mitogenome<br/>findMitoReference.py (NCBI)"]
+    C -->|no reference| X1["exit 1"]
+    C --> D["Map reads to reference<br/>minimap2 -x map-ont"]
+    D --> E["Keep mitochondrial reads<br/>aligned fraction > 0.8, seqkit grep"]
+    E -->|no mito reads| X2["exit 1"]
+    E --> F["Assemble with Flye<br/>--genome-size 17k"]
+    F --> G["Circularise and annotate<br/>mitohifi.py -o 2"]
+    G --> H["Final mitogenome<br/>{sample}_mtdna.fasta + .gb"]
+
+    classDef container fill:#EEEDFE,stroke:#534AB7,color:#3C3489
+    classDef conda fill:#E1F5EE,stroke:#0F6E56,color:#085041
+    classDef fail fill:#FCEBEB,stroke:#A32D2D,color:#791F1F
+    class B,C,G container
+    class D,E,F conda
+    class X1,X2 fail
+``` 
 
 - **Threads**
 
