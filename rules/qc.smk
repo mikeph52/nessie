@@ -42,7 +42,9 @@ rule nanostat_trimmed:
 
 rule quast:
     input:
-        fasta = "results/purge_haplotigs/{sample}_purged.fa",
+        # uncomment bellow to run QUAST on uncontaminated assembly
+        # fasta = "results/purge_haplotigs/{sample}_purged.fa",
+        fasta = "results/decontamination/{sample}_dec.fa",
     output:
         report = "results/qc/quast/{sample}/report.tsv",
     params:
@@ -73,7 +75,9 @@ rule quast:
 
 rule busco:
     input:
-        fasta = "results/purge_haplotigs/{sample}_purged.fa",
+        # uncomment bellow to run QUAST on uncontaminated assembly
+        # fasta = "results/purge_haplotigs/{sample}_purged.fa",
+        fasta = "results/decontamination/{sample}_dec.fa",
     output:
         summary = "results/qc/busco/{sample}/short_summary.specific.{lineage}.{sample}.txt",
     wildcard_constraints:
@@ -113,6 +117,7 @@ rule multiqc:
                sample=SAMPLES),
         expand("results/qc/busco/{sample}/short_summary.specific.{lineage}.{sample}.txt",
                sample=SAMPLES, lineage=config["busco"]["lineage"]),
+        expand("results/decontamination/{sample}_kraken2.report", sample=SAMPLES),
     output:
         report = "results/qc/multiqc/multiqc_report.html",
     params:

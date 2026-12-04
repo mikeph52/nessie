@@ -1,6 +1,7 @@
 rule sort_bam:
     input:
         bam = "data/{sample}.bam"
+        ok  = "results/checksums/{sample}_integrity.ok",
     output:
         sorted_bam = temp("results/sort_bam/{sample}_sorted.bam"),
         fastq = "results/sort_bam/{sample}.fastq.gz"
