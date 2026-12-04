@@ -117,6 +117,7 @@ rule multiqc:
                sample=SAMPLES),
         expand("results/qc/busco/{sample}/short_summary.specific.{lineage}.{sample}.txt",
                sample=SAMPLES, lineage=config["busco"]["lineage"]),
+        expand("results/decontamination/{sample}_kraken2.report", sample=SAMPLES),
     output:
         report = "results/qc/multiqc/multiqc_report.html",
     params:
