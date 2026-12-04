@@ -196,7 +196,7 @@ If you use Nessie in your research, please cite it:
 }
 ```
 
-The citation metadata is also in [`CITATION.cff`](CITATION.cff); GitHub's **"Cite this repository"** button uses it.
+The citation metadata is also in [CITATION.cff](docs/CITATION.cff); GitHub's **"Cite this repository"** button uses it.
 
 Nessie is a wrapper around several published tools. Please also cite the tools you used:
 Flye, Medaka, purge_haplotigs, Kraken2, BUSCO, QUAST, NanoStat, MultiQC, minimap2, SAMtools, seqkit, MitoHiFi and Snakemake.
