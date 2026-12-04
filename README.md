@@ -118,6 +118,7 @@ _Changelog starts from the first public version (v.0.18.1, 1/6/2026)_
 ### Version 0.25.1 (5/12/2026)
 - Add mtDNA assembly workflow.
 - Fix bug in trim_adapters.smk.
+- Fix issue (https://github.com/mikeph52/nessie/issues/24).
 - Fix issue (https://github.com/mikeph52/nessie/issues/26).
 - Fix issue (https://github.com/mikeph52/nessie/issues/27).
 - Fix issue (https://github.com/mikeph52/nessie/issues/28).
@@ -177,6 +178,28 @@ The workflow has been tested and used on these assemblies so far:
 - **_Hippospongia sp._**
 
 For the results of each run, visit [_Benchmarks & Results_](docs/benchmarks.md).
+
+## Citation
+
+If you use Nessie in your research, please cite it:
+
+> Philippakis, M. (2026). *Nessie: A de novo genome assembly workflow for animal species using long reads* (Version 0.25.1) [Computer software]. https://github.com/mikeph52/nessie
+
+```bibtex
+@software{philippakis_nessie_2026,
+  author  = {Philippakis, Mike},
+  title   = {Nessie: A de novo genome assembly workflow for animal species using long reads},
+  version = {0.25.1},
+  year    = {2026},
+  url     = {https://github.com/mikeph52/nessie},
+  license = {GPL-3.0}
+}
+```
+
+The citation metadata is also in [`CITATION.cff`](CITATION.cff); GitHub's **"Cite this repository"** button uses it.
+
+Nessie is a wrapper around several published tools. Please also cite the tools you used:
+Flye, Medaka, purge_haplotigs, Kraken2, BUSCO, QUAST, NanoStat, MultiQC, minimap2, SAMtools, seqkit, MitoHiFi and Snakemake.
 
 ## Acknowledgements
 
