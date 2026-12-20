@@ -1,4 +1,5 @@
 # Nessie: A de novo genome assembly workflow for animal species using long reads
+[![Tests](https://github.com/mikeph52/nessie/actions/workflows/ci.yaml/badge.svg)](https://github.com/mikeph52/nessie/actions/workflows/ci.yaml)
 [![Snakemake](https://img.shields.io/badge/snakemake-≥5.6.0-brightgreen.svg?style=flat)](https://snakemake.readthedocs.io)
 [![Anaconda](https://img.shields.io/badge/Anaconda-44A833?logo=anaconda&logoColor=fff)](#)
 [![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=fff)](#)
@@ -115,6 +116,13 @@ _For more information, visit [Setup & usage guide](docs/guide.md)_
 
 ## Changelog
 _Changelog starts from the first public version (v.0.18.1, 1/6/2026)_
+### Version 0.26.1 (20/12/2026)
+- Fix issue (https://github.com/mikeph52/nessie/issues/32)
+- Fix issue (https://github.com/mikeph52/nessie/issues/30)
+- Add testing, issue (https://github.com/mikeph52/nessie/issues/25)
+- Fix conda depedencies issues.
+- Minor bugs fixed.
+
 ### Version 0.25.1 (5/12/2026)
 - Add mtDNA assembly workflow.
 - Fix bug in trim_adapters.smk.

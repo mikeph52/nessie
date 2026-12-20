@@ -8,3 +8,5 @@ misc.sh
 benchmarks/
 settings.json
 .vscode
+__pycache__/
+.pytest_cache/
