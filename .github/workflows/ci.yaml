@@ -1,0 +1,103 @@
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Cancel an older run of the same PR when new commits are pushed
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # 1. Does the workflow parse, and does the DAG build for every config?
+  dry-run:
+    name: Dry run (all configs)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "snakemake>=9,<10"
+      - name: Dry run every input type x assembler x polish combination
+        run: bash .test/dry_run.sh
+      - name: Snakemake lint (advisory, does not fail the build)
+        continue-on-error: true
+        run: |
+          mkdir -p data && touch data/sample1.fastq.gz data/sample2.fastq.gz
+          snakemake --lint
+
+  # 2. Unit tests for the Python helper scripts
+  unit-tests:
+    name: Unit tests (rules/scripts)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pytest pandas matplotlib
+      - run: pytest -v .test/unit
+
+  # 3. Run the real tools on a tiny synthetic dataset
+  integration:
+    name: Integration (tiny dataset)
+    needs: [dry-run, unit-tests]
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash -el {0}   # login shell so the conda env is active
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: conda-incubator/setup-miniconda@v3
+        with:
+          miniforge-version: latest
+          channels: conda-forge,bioconda
+          conda-remove-defaults: true
+          activate-environment: nessie-ci
+          python-version: "3.12"
+
+      - name: Install Snakemake and samtools
+        run: conda install -y "snakemake>=9,<10" samtools
+
+      - name: Cache rule conda environments
+        uses: actions/cache@v4
+        with:
+          path: .snakemake/conda
+          key: conda-envs-${{ runner.os }}-${{ hashFiles('rules/envs/*.yaml') }}
+
+      - name: Generate test data
+        run: |
+          python .test/make_test_data.py
+          samtools import -0 data/sample2.fastq -o data/sample2.bam   # sample2 tests the BAM input path
+          rm data/sample2.fastq
+
+      - name: Checksums, BAM conversion, DCS filtering, NanoStat, Flye
+        run: |
+          snakemake \
+            results/checksums/sample1.sha256 results/checksums/sample2.sha256 \
+            results/qc/nanostat/sample1_raw/NanoStats.txt results/qc/nanostat/sample2_raw/NanoStats.txt \
+            results/qc/nanostat/sample1_filtered/NanoStats.txt results/qc/nanostat/sample2_filtered/NanoStats.txt \
+            results/assembly/flye/sample1_assembly.fasta \
+            --use-conda --cores 2 --configfile .test/config.yaml
+
+      - name: hifiasm
+        run: |
+          snakemake results/assembly/hifiasm/sample1_assembly.fasta \
+            --use-conda --cores 2 --configfile .test/config.yaml --config assembler=hifiasm
+
+      - name: Check outputs
+        run: python .test/check_outputs.py
+
+      - name: Upload logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: integration-logs
+          path: |
+            logs/
+            .snakemake/log/

@@ -1,0 +1,26 @@
+# Config used by CI (.github/workflows/ci.yaml).
+# Passed with --configfile, so it overrides config/config.yaml.
+samples:
+  - sample1   # data/sample1.fastq.gz
+  - sample2   # data/sample2.bam
+
+assembler: flye
+genome_size: "30000"
+polish: true
+
+threads:
+  samtools: 2
+  flye: 2
+  hifiasm: 2
+  medaka: 2
+  purge_haplotigs: 2
+  kraken2: 2
+  quast: 2
+  busco: 2
+  multiqc: 2
+  nanostat: 2
+  mitohifi: 2
+
+# hifiasm's default bloom filter (-f 37) needs ~16 GB RAM; -f0 is advised for small genomes
+hifiasm:
+  extra_args: "-f0"
