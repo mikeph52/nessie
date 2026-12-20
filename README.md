@@ -11,7 +11,68 @@ The pipeline is based on the one used in _De Novo Genome Assembly for an Endange
 ## Workflow
 ### Pipeline structure
 
-![](docs/nessie_flowchart.png)
+```mermaid
+flowchart TB
+    subgraph PRE["Read preparation"]
+        direction LR
+        BAM(["BAM<br/>basecalled reads"]):::input
+        FQ(["FASTQ.gz<br/>basecalled reads"]):::input
+        CHK["Integrity check<br/><i>gzip -t, SHA-256</i>"]:::step
+        SORT["BAM → FASTQ.gz<br/><i>samtools</i>"]:::step
+        DCS["Remove DCS control reads<br/><i>minimap2, samtools</i>"]:::step
+        RQC["Read QC<br/><i>NanoStat</i>"]:::qc
+        BAM --> CHK
+        FQ --> CHK
+        CHK -- BAM --> SORT --> DCS
+        CHK -- FASTQ --> DCS
+        DCS --> RQC
+    end
+
+    subgraph NUC["Nuclear genome"]
+        direction LR
+        FLYE["Assembly<br/><i>Flye</i><br/>Nanopore"]:::step
+        HIFI["Assembly<br/><i>hifiasm</i><br/>PacBio HiFi"]:::step
+        MED["Polish<br/><i>Medaka</i>"]:::step
+        PURGE["Remove haplotigs<br/><i>purge_haplotigs</i>"]:::step
+        DEC["Decontamination<br/><i>Kraken2</i>"]:::step
+        QC["Assembly QC<br/><i>QUAST, BUSCO,<br/>MultiQC, plots</i>"]:::qc
+        GEN(["Genome assembly<br/><i>FASTA</i>"]):::output
+        FLYE -- "polish: true" --> MED --> PURGE
+        FLYE -- "polish: false" --> PURGE
+        HIFI --> PURGE --> DEC --> QC --> GEN
+    end
+
+    subgraph MT["Mitochondrial genome"]
+        direction LR
+        REF["Fetch closest reference<br/>mitogenome<br/><i>MitoHiFi, NCBI</i>"]:::step
+        PICK["Select mito reads<br/><i>minimap2, seqkit</i>"]:::step
+        MTASM["Assemble<br/><i>Flye</i>"]:::step
+        CIRC["Circularise and annotate<br/><i>MitoHiFi</i>"]:::step
+        MTOUT(["mtDNA assembly<br/><i>FASTA + GenBank</i>"]):::output
+        REF --> PICK --> MTASM --> CIRC --> MTOUT
+    end
+
+    subgraph K2["Optional: custom Kraken2 database"]
+        direction LR
+        TAXA(["taxa.txt"]):::input
+        BUILD["Download genomes and build database<br/><i>NCBI datasets, kraken2-build</i>"]:::step
+        TAXA --> BUILD
+    end
+
+    PRE -- "filtered reads" --> NUC
+    PRE -- "filtered reads" --> MT
+    K2 -. "Kraken2 database" .-> NUC
+    NUC ~~~ MT
+
+    classDef input  fill:#DC5C4B,stroke:#B5473A,color:#ffffff
+    classDef step   fill:#F0CF60,stroke:#C9A93F,color:#000000
+    classDef qc     fill:#F6E3A1,stroke:#C9A93F,color:#000000
+    classDef output fill:#7CC46F,stroke:#5A9A4F,color:#000000
+    style PRE fill:#fafafa,stroke:#bbbbbb
+    style NUC fill:#fafafa,stroke:#bbbbbb
+    style MT  fill:#fafafa,stroke:#bbbbbb
+    style K2  fill:#fafafa,stroke:#bbbbbb,stroke-dasharray: 5 5
+```
 
 ### Project structure
 ```bash
@@ -117,10 +178,13 @@ _For more information, visit [Setup & usage guide](docs/guide.md)_
 ## Changelog
 _Changelog starts from the first public version (v.0.18.1, 1/6/2026)_
 ### Version 0.26.1 (20/12/2026)
-- Fix issue (https://github.com/mikeph52/nessie/issues/32)
-- Fix issue (https://github.com/mikeph52/nessie/issues/30)
-- Add testing, issue (https://github.com/mikeph52/nessie/issues/25)
+- Fix issue (https://github.com/mikeph52/nessie/issues/32).
+- Fix issue (https://github.com/mikeph52/nessie/issues/30).
+- Fix issue (https://github.com/mikeph52/nessie/issues/33).
+- Add testing, issue (https://github.com/mikeph52/nessie/issues/25).
 - Fix conda depedencies issues.
+- Fix setup.sh critical bug.
+- Fix reset.sh and cleanup.sh.
 - Minor bugs fixed.
 
 ### Version 0.25.1 (5/12/2026)

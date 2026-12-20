@@ -54,8 +54,20 @@ rule purge_haplotigs:
             -o {params.outdir}/{wildcards.sample}_purged \
             2>> {log}
 
-        mv {params.outdir}/{wildcards.sample}_purged.fasta {output.fa}
-        mv {params.outdir}/{wildcards.sample}_purged.haplotigs.fasta {output.hap}
+        # purge_haplotigs writes no output when it finds nothing to purge
+        # ("Nothing left to do, exiting..."), so keep the assembly as it is
+        if [ -f {params.outdir}/{wildcards.sample}_purged.fasta ]; then
+            mv {params.outdir}/{wildcards.sample}_purged.fasta {output.fa}
+        else
+            echo "$(date): No haplotigs found, keeping the assembly unchanged" | tee -a {log}
+            cp {input.fasta} {output.fa}
+        fi
+        if [ -f {params.outdir}/{wildcards.sample}_purged.haplotigs.fasta ]; then
+            mv {params.outdir}/{wildcards.sample}_purged.haplotigs.fasta {output.hap}
+        else
+            : > {output.hap}   # empty file: no haplotigs removed
+        fi
+        
         # cleanup temp
         rm -rf tmp_purge_haplotigs/
 
