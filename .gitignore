@@ -2,9 +2,11 @@ data/
 logs/
 results/
 .DS_Store
-scripts/.setup.env
+rules/scripts/.setup.env
 .snakemake/
 misc.sh
 benchmarks/
 settings.json
 .vscode
+__pycache__/
+.pytest_cache/

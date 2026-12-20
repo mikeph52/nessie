@@ -131,8 +131,10 @@ ax4.legend(loc="lower right", fontsize=8)
 # ── Read N50 ─────────────────────────────────────────────────────────
 read_n50_vals = []
 for s in samples:
-    val = nanostat_data[s].get("Read N50", "0 bp").replace(",", "").split()[0]
-    read_n50_vals.append(int(val) / 1e3)  # convert to kb
+    # NanoStat writes e.g. "Read length N50: 15,632.0"
+    raw = nanostat_data[s].get("Read length N50", nanostat_data[s].get("Read N50", "0"))
+    val = raw.replace(",", "").split()[0]
+    read_n50_vals.append(float(val) / 1e3) # convert to kb
 
 bars = ax5.bar(samples, read_n50_vals, color=colors[:len(samples)])
 ax5.set_title("Read N50")
