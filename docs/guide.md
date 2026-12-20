@@ -209,3 +209,24 @@ Inside the project folder, run the following:
 ```bash
 snakemake -j 20 # select the cores you need
 ```
+
+## Tests
+
+These run automatically on every pull request and every push to `main`
+(see `.github/workflows/ci.yaml`).
+
+| Job | What it checks |
+|---|---|
+| Dry run | The workflow parses and the DAG builds for all 12 combinations of input (fastq / bam / mixed), assembler (flye / hifiasm) and `polish` true/false. Also runs `snakemake --lint` as advice only. |
+| Unit tests | `rules/scripts/checksum.py` and `rules/scripts/plots.py`. |
+| Integration | Runs the real tools on a tiny synthetic dataset (30 kb genome, one FASTQ and one BAM sample): checksums, BAM→FASTQ, DCS filtering, NanoStat, Flye and hifiasm, then checks the outputs. |
+
+Medaka, purge_haplotigs, Kraken2, BUSCO, QUAST, MultiQC and MitoHiFi are only dry-run:
+they need large databases, models or containers.
+
+### Run locally
+
+```bash
+bash .test/dry_run.sh
+pytest .test/unit
+```
