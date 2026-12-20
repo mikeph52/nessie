@@ -66,7 +66,7 @@ rule hifiasm_assembly:
         echo "$(date): Hifiasm completed."
         echo "$(date): Converting gfa to FASTA..."
         # convert .gfa to fasta
-        awk '/^S/{print ">"$2"\n"$3}' results/assembly/hifiasm/{wildcards.sample}.bp.p_ctg.gfa > results/assembly/hifiasm/{wildcards.sample}_assembly.fasta
+        awk '/^S/{{print ">"$2"\\n"$3}}' {params.outdir}/{params.asm_ext}.bp.p_ctg.gfa > {output.fasta}
 
         echo "$(date): Conversion completed."
         echo "$(date): Assembly completed."

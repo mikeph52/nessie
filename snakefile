@@ -4,7 +4,7 @@ import os
 # This is the config file
 configfile: "config/config.yaml"
 
-W_VERSION = "0.25.1"
+W_VERSION = "0.26.1"
 SAMPLES  = config["samples"]
 ASSEMBLER = config["assembler"]
 
@@ -81,8 +81,8 @@ rule all:
         # sort bam only if bam detected
         expand("results/checksums/{sample}_integrity.ok", sample=SAMPLES),
         expand("results/checksums/{sample}.sha256", sample=SAMPLES),
-        expand("results/sort_bam/{sample}.fastq.gz", sample=SAMPLES)
-            if any(t == "bam" for t in INPUT_TYPES.values()) else [],
+        # for bam as input
+        [f"results/sort_bam/{s}.fastq.gz" for s in SAMPLES if INPUT_TYPES[s] == "bam"],
         expand("results/qc/nanostat/{sample}_raw/NanoStats.txt", sample=SAMPLES),
         expand("results/trim_adapters/{sample}_filtered.fastq.gz", sample=SAMPLES),
         expand("results/assembly/{assembler}/{sample}_assembly.fasta", assembler=ASSEMBLER, sample=SAMPLES),
