@@ -255,11 +255,11 @@ For the results of each run, visit [_Benchmarks & Results_](docs/benchmarks.md).
 
 If you use Nessie in your research, please cite it:
 
-> Philippakis, M. (2026). *Nessie: A de novo genome assembly workflow for animal species using long reads* (Version 0.25.1) [Computer software]. https://github.com/mikeph52/nessie
+> Filippakis, M. (2026). *Nessie: A de novo genome assembly workflow for animal species using long reads* (Version 0.26.1) [Computer software]. https://github.com/mikeph52/nessie
 
 ```bibtex
-@software{philippakis_nessie_2026,
-  author  = {Philippakis, Mike},
+@software{filippakis_nessie_2026,
+  author  = {Filippakis, Mike},
   title   = {Nessie: A de novo genome assembly workflow for animal species using long reads},
   version = {0.25.1},
   year    = {2026},
