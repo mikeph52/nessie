@@ -150,7 +150,7 @@ Enable polishing if using Flye for the assembly. It is not necessary for PacBio 
 polish: true #if HiFi ,set to false
 ```
 
-- **mtDNA assmebly**
+- **mtDNA assembly**
 
 ```mermaid
 flowchart TD
@@ -171,6 +171,32 @@ flowchart TD
     class D,E,F conda
     class X1,X2 fail
 ``` 
+Assemble the mitochondrial genome of each sample with MitoHiFi. This step is on by default. Turn it off if you don't need the mitogenome, or if Singularity/Apptainer isn't available on your system:
+
+```yaml
+polish: true #if HiFi ,set to false
+mtdna: true  # mtDNA assembly with MitoHiFi; set to false to skip it
+```
+
+You can also skip it for a single run without editing the config:
+
+```bash
+snakemake --use-conda --cores 16 --config mtdna=false
+```
+
+When `mtdna: true`, fill in the `mitohifi` section of `config.yaml`:
+
+| Parameter | Description |
+|---|---|
+| container | Path to the MitoHiFi Singularity image (pulled automatically if missing) |
+| species | Closest relative with a published mitogenome, used to fetch the reference from NCBI |
+| email | Your email, required by NCBI Entrez |
+| min_length | Minimum length of the reference mitogenome |
+| genetic_code | NCBI genetic code (2 = vertebrate mitochondrial) |
+| genome_size | Expected mitogenome size for Flye, e.g. `"17k"` |
+| min_aln_frac | Minimum fraction of a read that must align to the reference to count as mitochondrial |
+
+When `mtdna: false`, the `mitohifi` section is ignored, and you can delete it.
 
 - **Threads**
 
@@ -217,7 +243,7 @@ These run automatically on every pull request and every push to `main`
 
 | Job | What it checks |
 |---|---|
-| Dry run | The workflow parses and the DAG builds for all 12 combinations of input (fastq / bam / mixed), assembler (flye / hifiasm) and `polish` true/false. Also runs `snakemake --lint` as advice only. |
+| Dry run | The workflow parses and the DAG builds for all 24 combinations of input (fastq / bam / mixed), assembler (flye / hifiasm), `polish` and `mtdna` true/false. It also checks that turning `polish` or `mtdna` off really removes those jobs. Runs `snakemake --lint` as advice only. |
 | Unit tests | `rules/scripts/checksum.py` and `rules/scripts/plots.py`. |
 | Integration | Runs the real tools on a tiny synthetic dataset (30 kb genome, one FASTQ and one BAM sample): checksums, BAM→FASTQ, DCS filtering, NanoStat, Flye and hifiasm, then checks the outputs. |
 

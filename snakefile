@@ -4,11 +4,16 @@ import os
 # This is the config file
 configfile: "config/config.yaml"
 
-W_VERSION = "0.26.1"
+W_VERSION = "0.27.1"
 SAMPLES  = config["samples"]
 ASSEMBLER = config["assembler"]
-# accept true/false/yes/no in any case, so "--config polish=false" works too
-POLISH = str(config.get("polish", True)).strip().lower() in ("true", "yes", "1")
+
+# on/off switches: accept true/false/yes/no in any case, so "--config polish=false" works too
+def as_bool(value):
+    return str(value).strip().lower() in ("true", "yes", "1")
+
+POLISH = as_bool(config.get("polish", True))
+MTDNA  = as_bool(config.get("mtdna", True))
 
 # def to autodetect input file type
 def detect_file_type(sample):
@@ -48,7 +53,8 @@ include: "rules/rm_haplotigs.smk"
 include: "rules/decontamination.smk"
 include: "rules/qc.smk"
 include: "rules/plots.smk"
-include: "rules/mtdna.smk"
+if MTDNA: # activate mtdna.smk if switched on
+    include: "rules/mtdna.smk"
 
 BANNER = r"""
         .-') _   ('-.    .-')     .-')               ('-.   
@@ -72,6 +78,7 @@ onstart:
     Assembler:{ASSEMBLER}
     Input: {INPUT_TYPES}
     Polish: {POLISH}
+    mtDNA: {MTDNA}
     """)
 
 onsuccess:
@@ -97,4 +104,6 @@ rule all:
         expand("results/qc/busco/{sample}/short_summary.specific.{lineage}.{sample}.txt", sample=SAMPLES, lineage=config["busco"]["lineage"]),
         "results/qc/multiqc/multiqc_report.html",
         "results/qc/assembly_stats.png",
-        expand("results/mtdna/{sample}_mtdna.fasta", sample=SAMPLES),
+        # conditional mtDNA assembly
+        *(expand("results/mtdna/{sample}_mtdna.fasta", sample=SAMPLES)   
+            if MTDNA else []),
