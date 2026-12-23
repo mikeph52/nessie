@@ -31,6 +31,8 @@ hifiasm:
   extra_args: ""
 
 polish: true #if HiFi ,set to false
+# mtDNA assembly with MitoHiFi
+mtdna: true # set to false to skip it
 
 medaka:
   model: "r1041_e82_400bps_sup_v5.2.0"   # most recent basecaller model from dorado
