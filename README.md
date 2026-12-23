@@ -42,7 +42,7 @@ flowchart TB
         HIFI --> PURGE --> DEC --> QC --> GEN
     end
 
-    subgraph MT["Mitochondrial genome"]
+    subgraph MT["Mitochondrial genome (optional)"]
         direction LR
         REF["Fetch closest reference<br/>mitogenome<br/><i>MitoHiFi, NCBI</i>"]:::step
         PICK["Select mito reads<br/><i>minimap2, seqkit</i>"]:::step
@@ -52,7 +52,7 @@ flowchart TB
         REF --> PICK --> MTASM --> CIRC --> MTOUT
     end
 
-    subgraph K2["Optional: custom Kraken2 database"]
+    subgraph K2["Custom Kraken2 database (optional)"]
         direction LR
         TAXA(["taxa.txt"]):::input
         BUILD["Download genomes and build database<br/><i>NCBI datasets, kraken2-build</i>"]:::step
@@ -160,7 +160,7 @@ Configure workflow settings in `config.yaml`:
 | busco.mode | BUSCO mode |
 | medaka.model | Basecaller model |
 | kraken2.db | Kraken 2 DB destination |
-| mitohifi | Parameters for MitoHiFi container |
+| mtdna | Enable mtDNA assembly with MitoHiFi (`true`/`false`, default `true`) |
 
 ### 5. Run workflow
 
@@ -177,6 +177,12 @@ _For more information, visit [Setup & usage guide](docs/guide.md)_
 
 ## Changelog
 _Changelog starts from the first public version (v.0.18.1, 1/6/2026)_
+### Version 0.27.1 (23/12/2026)
+- Add `mtdna` flag in config.yaml to turn the mtDNA assembly on or off.
+- `polish` and `mtdna` now accept true/false/yes/no in any case, also with `--config`.
+- Fix issue (https://github.com/mikeph52/nessie/issues/36).
+- Minor bugs fixed.
+
 ### Version 0.26.1 (20/12/2026)
 - Fix issue (https://github.com/mikeph52/nessie/issues/32).
 - Fix issue (https://github.com/mikeph52/nessie/issues/30).
@@ -255,13 +261,13 @@ For the results of each run, visit [_Benchmarks & Results_](docs/benchmarks.md).
 
 If you use Nessie in your research, please cite it:
 
-> Filippakis, M. (2026). *Nessie: A de novo genome assembly workflow for animal species using long reads* (Version 0.26.1) [Computer software]. https://github.com/mikeph52/nessie
+> Filippakis, M. (2026). *Nessie: A de novo genome assembly workflow for animal species using long reads* (Version 0.27.1) [Computer software]. https://github.com/mikeph52/nessie
 
 ```bibtex
 @software{filippakis_nessie_2026,
   author  = {Filippakis, Mike},
   title   = {Nessie: A de novo genome assembly workflow for animal species using long reads},
-  version = {0.25.1},
+  version = {0.27.1},
   year    = {2026},
   url     = {https://github.com/mikeph52/nessie},
   license = {GPL-3.0}

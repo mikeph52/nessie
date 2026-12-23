@@ -150,7 +150,7 @@ Enable polishing if using Flye for the assembly. It is not necessary for PacBio 
 polish: true #if HiFi ,set to false
 ```
 
-- **mtDNA assmebly**
+- **mtDNA assembly**
 
 ```mermaid
 flowchart TD
@@ -171,6 +171,32 @@ flowchart TD
     class D,E,F conda
     class X1,X2 fail
 ``` 
+Assemble the mitochondrial genome of each sample with MitoHiFi. This step is on by default. Turn it off if you don't need the mitogenome, or if Singularity/Apptainer isn't available on your system:
+
+```yaml
+polish: true #if HiFi ,set to false
+mtdna: true  # mtDNA assembly with MitoHiFi; set to false to skip it
+```
+
+You can also skip it for a single run without editing the config:
+
+```bash
+snakemake --use-conda --cores 16 --config mtdna=false
+```
+
+When `mtdna: true`, fill in the `mitohifi` section of `config.yaml`:
+
+| Parameter | Description |
+|---|---|
+| container | Path to the MitoHiFi Singularity image (pulled automatically if missing) |
+| species | Closest relative with a published mitogenome, used to fetch the reference from NCBI |
+| email | Your email, required by NCBI Entrez |
+| min_length | Minimum length of the reference mitogenome |
+| genetic_code | NCBI genetic code (2 = vertebrate mitochondrial) |
+| genome_size | Expected mitogenome size for Flye, e.g. `"17k"` |
+| min_aln_frac | Minimum fraction of a read that must align to the reference to count as mitochondrial |
+
+When `mtdna: false`, the `mitohifi` section is ignored, and you can delete it.
 
 - **Threads**
 
