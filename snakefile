@@ -4,7 +4,7 @@ import os
 # This is the config file
 configfile: "config/config.yaml"
 
-W_VERSION = "0.26.1"
+W_VERSION = "0.27.1"
 SAMPLES  = config["samples"]
 ASSEMBLER = config["assembler"]
 
